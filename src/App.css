@@ -1,0 +1,27 @@
+#root {
+  max-width: 1280px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+  gap: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.logo {
+  height: 80px;
+  transition: transform 0.3s;
+}
+.logo:hover {
+  transform: scale(1.1);
+}

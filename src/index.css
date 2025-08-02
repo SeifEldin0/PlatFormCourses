@@ -1,0 +1,49 @@
+:root {
+  --primary-color: #f4c10f;
+  --bg-color: #1a1a1a;
+  --text-color: #ffffff;
+  --link-color: #f4c10f;
+  --link-hover: #d1ac0d;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  gap: 1rem;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+button:hover {
+  background-color: #e6b100;
+}
