@@ -14,24 +14,23 @@ const MyCoursesList = ({ courses, removeFromMyCourses }) => {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '24px',
-        padding: '20px',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+        gap: '2rem',
       }}
     >
       {courses.map((course) => (
         <div
           key={course.id}
+          className="glass"
           style={{
-            backgroundColor: 'rgba(105, 110, 47, 0.64)',
-            border: '1px solid rgba(191, 206, 75, 0.4)',
-            borderRadius: '12px',
-            padding: '16px',
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.05)',
+            borderRadius: '1.5rem',
+            padding: '1.5rem',
             transition: 'transform 0.3s ease',
+            display: 'flex',
+            flexDirection: 'column',
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.02)')}
-          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-5px)')}
+          onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
         >
           <img
             src={course.image}
@@ -40,44 +39,42 @@ const MyCoursesList = ({ courses, removeFromMyCourses }) => {
               width: '100%',
               height: '180px',
               objectFit: 'cover',
-              borderRadius: '8px',
-              marginBottom: '12px',
+              borderRadius: '1rem',
+              marginBottom: '1rem',
             }}
           />
-          <h2 style={{ fontSize: '20px', color: 'rgba(147, 152, 109, 1)', marginBottom: '6px' }}>{course.title}</h2>
-          <p style={{ marginBottom: '8px', color: '#666' }}>
-            <strong>Instructor:</strong> {course.instructor}
+          <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{course.title}</h2>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+            {course.instructor}
           </p>
 
-          <Link
-            to={`/course/${course.id}`}
-            style={{
-              display: 'inline-block',
-              marginBottom: '10px',
-              color: 'rgba(191, 206, 75, 1)',
-              textDecoration: 'none',
-              fontWeight: 'bold',
-            }}
-          >
-            🔍 View Details
-          </Link>
+          <div style={{ marginTop: 'auto', display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Link
+              to={`/course/${course.id}`}
+              className="gradient-text"
+              style={{ fontWeight: 'bold' }}
+            >
+              Continue Learning →
+            </Link>
 
-          <br />
-
-          <button
-            onClick={() => removeFromMyCourses(course.id)}
-            style={{
-              backgroundColor: 'rgba(191, 75, 75, 0.9)',
-              color: 'white',
-              padding: '8px 12px',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-            }}
-          >
-            ❌ Remove
-          </button>
+            <button
+              onClick={() => removeFromMyCourses(course.id)}
+              style={{
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                color: '#ef4444',
+                padding: '0.50rem 1rem',
+                border: '1px solid rgba(239, 68, 68, 0.2)',
+                borderRadius: '0.75rem',
+                fontSize: '0.8rem',
+                fontWeight: 'bold',
+                transition: 'all 0.3s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.2)')}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.1)')}
+            >
+              Remove
+            </button>
+          </div>
         </div>
       ))}
     </div>

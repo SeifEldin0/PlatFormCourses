@@ -18,8 +18,10 @@ const MyCourses = () => {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>My Courses</h1>
+    <div className="container" style={{ paddingBottom: '5rem' }}>
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>
+        My <span className="gradient-text">Enrolled Courses</span>
+      </h1>
       <MyCoursesList courses={myCourses} removeFromMyCourses={removeFromMyCourses} />
     </div>
   )

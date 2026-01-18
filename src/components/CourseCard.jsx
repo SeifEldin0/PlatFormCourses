@@ -1,80 +1,114 @@
-// src/components/CourseCard.jsx
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { FaStar, FaClock, FaUserGraduate } from 'react-icons/fa';
 
-const CourseCard = ({ id, title, description, instructor, image, level, category, rating }) => {
-  const addToMyCourses = (id) => {
-    const existing = JSON.parse(localStorage.getItem('myCourses')) || []
-    if (!existing.includes(id)) {
-      existing.push(id)
-      localStorage.setItem('myCourses', JSON.stringify(existing))
-      alert("✅ Course added to My Courses!")
-    } else {
-      alert("⚠️ Already added.")
-    }
-  }
+const CourseCard = ({ id, title, description, instructor, image, level, rating, duration }) => {
+  const cardRef = useRef(null);
+
+  useEffect(() => {
+    // Initial entry animation is handled by parent (stagger)
+  }, []);
+
+  const onMouseEnter = () => {
+    gsap.to(cardRef.current, {
+      y: -10,
+      scale: 1.02,
+      duration: 0.3,
+      ease: 'power2.out',
+      boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1)'
+    });
+  };
+
+  const onMouseLeave = () => {
+    gsap.to(cardRef.current, {
+      y: 0,
+      scale: 1,
+      duration: 0.3,
+      ease: 'power2.out',
+      boxShadow: 'var(--glass-shadow)'
+    });
+  };
 
   return (
-    <div style={{
-      border: '1px solid #ddd',
-      borderRadius: '12px',
-      overflow: 'hidden',
-      width: '300px',
-      boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-      margin: '16px',
-      transition: 'transform 0.2s ease',
-      backgroundColor: 'rgba(105, 110, 47, 0.64)'
-    }}
-      onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
-      onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+    <div 
+      className="course-card glass" 
+      ref={cardRef}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={{
+        borderRadius: '1.5rem',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        transition: 'border-color 0.3s ease',
+      }}
     >
-      <img
-        src={image}
-        alt={title}
-        style={{ width: '100%', height: '180px', objectFit: 'cover' }}
-      />
-
-      <div style={{ padding: '16px', textAlign: 'left' }}>
-        <h2 style={{ fontSize: '20px', margin: '0 0 8px' }}>{title}</h2>
-        <p style={{ margin: '4px 0' }}><strong>👨‍🏫 Instructor:</strong> {instructor}</p>
-        <p style={{ margin: '4px 0' }}><strong>🎯 Level:</strong> {level}</p>
-        <p style={{ margin: '4px 0' }}><strong>⭐ Rating:</strong> {rating}</p>
-        <p style={{ margin: '12px 0', color: 'rgba(147, 152, 109, 1)' }}>{description.slice(0, 80)}...</p>
-        <p style={{ margin: '4px 0' }}><strong>📚 Category:</strong> {category}</p>
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link
-            to={`/course/${id}`}
-            style={{
-              backgroundColor: 'rgba(110, 83, 47, 0.8)',
-              color: '#fff',
-              padding: '6px 12px',
-              borderRadius: '6px',
-              textDecoration: 'none',
-              fontSize: '14px'
-            }}
-          >
-            🔍 View Details
-          </Link>
-
-          <button
-            onClick={() => addToMyCourses(id)}
-            style={{
-              backgroundColor: 'rgba(167, 131, 82, 0.8)',
-              color: '#fff',
-              padding: '6px 12px',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontSize: '14px'
-            }}
-          >
-            ➕ Add
-          </button>
+      <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
+        <img 
+          src={image} 
+          alt={title} 
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+        />
+        <div style={{
+          position: 'absolute',
+          top: '1rem',
+          right: '1rem',
+          padding: '0.25rem 0.75rem',
+          borderRadius: '1rem',
+          fontSize: '0.75rem',
+          fontWeight: 'bold',
+          background: 'rgba(99, 102, 241, 0.9)',
+          color: 'white'
+        }}>
+          {level}
+        </div>
+      </div>
+      
+      <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{title}</h3>
+        <p style={{ 
+          fontSize: '0.875rem', 
+          color: 'var(--text-secondary)', 
+          marginBottom: '1rem',
+          display: '-webkit-box',
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden'
+        }}>
+          {description}
+        </p>
+        
+        <div style={{ marginTop: 'auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+              <FaUserGraduate style={{ color: 'var(--primary)' }} />
+              <span>{instructor}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+              <FaClock style={{ color: 'var(--secondary)' }} />
+              <span>{duration}</span>
+            </div>
+          </div>
+          
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#fbbf24' }}>
+              <FaStar />
+              <span style={{ fontWeight: 'bold' }}>{rating}</span>
+            </div>
+            <Link 
+              to={`/course/${id}`}
+              className="gradient-text"
+              style={{ fontWeight: 'bold', fontSize: '0.875rem' }}
+            >
+              Learn More →
+            </Link>
+          </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default CourseCard
+export default CourseCard;

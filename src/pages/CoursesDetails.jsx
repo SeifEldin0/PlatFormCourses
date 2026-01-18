@@ -9,63 +9,89 @@ const CourseDetails = () => {
   if (!course) return <h2 style={{ textAlign: 'center', color: '#555' }}>❌ Course not found</h2>
 
   return (
-    <div
-      style={{
-        padding: '40px 20px',
-        maxWidth: '900px',
-        margin: '0 auto',
-        backgroundColor: 'rgba(105, 110, 47, 0.64)',
-        borderRadius: '16px',
-        boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
-        color: '#333',
-      }}
-    >
-      <h1 style={{ color: 'rgba(147, 152, 109, 1)', marginBottom: '20px' }}>{course.title}</h1>
+    <div className="container" style={{ paddingBottom: '5rem' }}>
+      <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', marginBottom: '2rem', fontWeight: '600' }}>
+        ← Back to Courses
+      </Link>
 
-      <img
-        src={course.image}
-        alt={course.title}
-        style={{
-          width: '100%',
-          maxHeight: '400px',
-          objectFit: 'cover',
-          borderRadius: '12px',
-          marginBottom: '24px',
-        }}
-      />
+      <div className="course-details-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '3rem', alignItems: 'start' }}>
+        <div className="course-main">
+          <h1 style={{ fontSize: '3.5rem', lineHeight: 1.2, marginBottom: '1.5rem' }}>{course.title}</h1>
+          
+          <div className="glass" style={{ borderRadius: '2rem', overflow: 'hidden', marginBottom: '2.5rem' }}>
+            <img
+              src={course.image}
+              alt={course.title}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </div>
 
-      <div style={{ fontSize: '16px', lineHeight: '1.6' }}>
-        <p><strong>👨‍🏫 Instructor:</strong> {course.instructor}</p>
-        <p><strong>🎯 Level:</strong> {course.level}</p>
-        <p><strong>📂 Category:</strong> {course.category}</p>
-        <p><strong>⏱️ Duration:</strong> {course.duration}</p>
-        <p><strong>⭐ Rating:</strong> {course.rating}</p>
-        <p><strong>📝 Description:</strong> {course.description}</p>
+          <div className="course-content">
+            <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }} className="gradient-text">Description</h2>
+            <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '2.5rem' }}>
+              {course.description}
+            </p>
 
-        <h3 style={{ marginTop: '30px', color: 'rgba(147, 152, 109, 1)' }}>📚 Syllabus:</h3>
-        <ul style={{ paddingLeft: '20px' }}>
-          {course.syllabus.map((item, index) => (
-            <li key={index} style={{ marginBottom: '8px' }}>
-              📘 {item}
-            </li>
-          ))}
-        </ul>
-        <Link to="/">
-          <button
-            style={{
-              backgroundColor: 'rgba(110, 83, 47, 0.8)',
-              color: '#fff',
-              padding: '10px 20px',
-              borderRadius: '6px',
-              border: 'none',
-              cursor: 'pointer',
-              marginTop: '20px',
-            }}
-          >
-            🔙 Back to Courses
-          </button>
+            <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem' }} className="gradient-text">Syllabus</h2>
+            <div style={{ display: 'grid', gap: '1rem' }}>
+              {course.syllabus.map((item, index) => (
+                <div key={index} className="glass" style={{ padding: '1.25rem', borderRadius: '1rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                    {index + 1}
+                  </div>
+                  <span style={{ fontWeight: '500' }}>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
-        </Link>
+        <aside className="glass" style={{ padding: '2rem', borderRadius: '2rem', position: 'sticky', top: '100px' }}>
+          <div style={{ marginBottom: '2rem' }}>
+            <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Instructor</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary-hover)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                {course.instructor.charAt(0)}
+              </div>
+              <span style={{ fontWeight: '600', fontSize: '1.125rem' }}>{course.instructor}</span>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>Level</span>
+              <span style={{ fontWeight: '600' }}>{course.level}</span>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>Duration</span>
+              <span style={{ fontWeight: '600' }}>{course.duration}</span>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>Rating</span>
+              <span style={{ fontWeight: '600', color: '#fbbf24' }}>★ {course.rating}</span>
+            </div>
+          </div>
+
+          <Link to={`/checkout/${course.id}`} style={{ width: '100%' }}>
+            <button 
+              style={{
+                width: '100%',
+                padding: '1.25rem',
+                borderRadius: '1rem',
+                background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+                color: 'white',
+                fontWeight: '700',
+                fontSize: '1.125rem',
+                boxShadow: '0 10px 15px -3px rgba(99, 102, 241, 0.3)',
+                transition: 'transform 0.3s ease'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            >
+              Buy Now - $49.99
+            </button>
+          </Link>
+        </aside>
       </div>
     </div>
   )
